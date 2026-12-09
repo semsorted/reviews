@@ -62,12 +62,13 @@ export function CoverStats({ stats }: { stats: CoverStatData[] }) {
               <path fill="none" stroke="currentColor" strokeWidth="8.5" d="M34 14A10 10 0 1 0 24 24A10 10 0 1 1 14 34" />
             </svg>
             <span className="relative text-sm font-medium opacity-95">{stat.label}</span>
-            <span className="relative mt-5 block font-display text-[clamp(2.25rem,4vw,3.25rem)] font-semibold leading-none tabular-nums">{stat.value}</span>
+            {/* Sized so a figure like ₹17,99,100 fits a half-width phone card and a quarter-width desktop card. */}
+            <span className="relative mt-3 block font-display text-[clamp(1.4rem,6vw,2.25rem)] font-semibold leading-none tabular-nums sm:mt-5 sm:text-[clamp(2.25rem,4vw,3.25rem)] lg:text-[clamp(1.75rem,2.6vw,3.25rem)]">{stat.value}</span>
             <span className="relative mt-2 block text-xs opacity-90">{stat.note}</span>
           </>
         );
         const className = cn(
-          "relative flex min-h-40 flex-col overflow-hidden rounded-l-md rounded-r-2xl p-4 pl-5 shadow-[inset_8px_0_12px_-8px_rgb(0_0_0/0.38),0_14px_24px_-18px_rgb(6_24_56/0.7)]",
+          "relative flex min-h-32 flex-col overflow-hidden rounded-l-md rounded-r-2xl p-4 pl-5 sm:min-h-40 shadow-[inset_8px_0_12px_-8px_rgb(0_0_0/0.38),0_14px_24px_-18px_rgb(6_24_56/0.7)]",
           TONE_CLASS[stat.tone]
         );
         return stat.href ? (

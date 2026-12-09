@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { adminRequest } from "@/app/admin/_components/request";
 import { Panel } from "@/app/admin/_components/TrackingBlocks";
-import { NoteLine, Switch, type Note } from "./CopyButton";
+import { NoteLine, type Note } from "./CopyButton";
 
 type Bill = { gstin: string; gstRateBp: number; fssai: string; upiUrl: string };
 
@@ -16,50 +16,6 @@ const RATES = [
   { value: 500, label: "5% restaurant" },
   { value: 1800, label: "18% hotel restaurant" },
 ];
-
-// Semsorted only: these two switch ordering on and off, which a restaurant cannot do itself.
-const saveSettings = (shopId: string, body: { isEnabled: boolean }) => adminRequest(`/api/admin/ordering/${shopId}`, "PUT", body);
-
-/** Makes an existing business a restaurant. The first save creates its settings; ordering stays off until turned on. */
-export function SetUpOrdering({ shopId, name }: { shopId: string; name?: string }) {
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const setUp = async () => {
-    setBusy(true);
-    const result = await saveSettings(shopId, { isEnabled: false });
-    setBusy(false);
-    if (!result.ok) return setError(result.error);
-    router.push(`/admin/restaurants/${shopId}`);
-    router.refresh();
-  };
-  return (
-    <div className="space-y-2">
-      <Button type="button" variant="outline" size="sm" onClick={setUp} isLoading={busy} aria-label={name ? `Set up ${name} as a restaurant` : undefined}>Set up as restaurant</Button>
-      {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
-    </div>
-  );
-}
-
-export function OrderingSwitch({ shopId, isEnabled }: { shopId: string; isEnabled: boolean }) {
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const change = async (next: boolean) => {
-    setBusy(true);
-    setError(null);
-    const result = await saveSettings(shopId, { isEnabled: next });
-    setBusy(false);
-    if (!result.ok) return setError(result.error);
-    router.refresh();
-  };
-  return (
-    <div>
-      <Switch checked={isEnabled} onChange={change} busy={busy} label={isEnabled ? "Ordering on" : "Ordering off"} />
-      {error && <p role="alert" className="mt-1 text-sm font-medium text-danger">{error}</p>}
-    </div>
-  );
-}
 
 /** saveUrl is "/api/admin/ordering/<shopId>" for Semsorted or "/api/restaurant/settings" for the restaurant owner. */
 export function BillSettings({ saveUrl, bill }: { saveUrl: string; bill: Bill }) {

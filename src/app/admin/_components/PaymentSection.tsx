@@ -75,21 +75,21 @@ export function PaymentSection({
         <Panel title={`By ${unit.one}`}>
           {section.businesses.length ? (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[22rem] text-left text-sm tabular-nums">
+              <table className="w-full text-left text-sm tabular-nums">
                 <thead className="text-moss">
                   <tr>
                     <th className="py-2 pr-3 font-medium">{unit.one.charAt(0).toUpperCase() + unit.one.slice(1)}</th>
                     <th className="py-2 pr-3 text-right font-medium">Payments</th>
-                    <th className="py-2 pr-3 text-right font-medium">Last paid</th>
+                    <th className="py-2 pr-3 text-right font-medium max-sm:hidden">Last paid</th>
                     <th className="py-2 text-right font-medium">Total</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {section.businesses.map((business) => (
                     <tr key={business.shopId}>
-                      <td className="max-w-[12rem] truncate py-2.5 pr-3 font-medium">{business.name}</td>
+                      <td className="max-w-[9rem] truncate py-2.5 pr-3 font-medium sm:max-w-[12rem]">{business.name}</td>
                       <td className="py-2.5 pr-3 text-right">{business.payments}</td>
-                      <td className="py-2.5 pr-3 text-right">{when(business.lastPaid)}</td>
+                      <td className="py-2.5 pr-3 text-right max-sm:hidden">{when(business.lastPaid)}</td>
                       <td className="py-2.5 text-right font-medium">{formatInr(business.total)}</td>
                     </tr>
                   ))}
@@ -98,7 +98,7 @@ export function PaymentSection({
                   <tr className="border-t border-line font-semibold">
                     <td className="py-2.5 pr-3">All added up</td>
                     <td className="py-2.5 pr-3 text-right">{allTime.payments}</td>
-                    <td />
+                    <td className="max-sm:hidden" />
                     <td className="py-2.5 text-right">{formatInr(allTime.amount)}</td>
                   </tr>
                 </tfoot>

@@ -75,7 +75,7 @@ export function ChipManager({ shopId, shopType, chips }: { shopId: string; shopT
 
       <ul className="mt-4 divide-y divide-line rounded-xl bg-paper">
         {chips.map((chip, index) => (
-          <li key={chip.id} className="flex flex-wrap items-center gap-x-1 px-3 py-1.5">
+          <li key={chip.id} className="flex flex-wrap items-center gap-x-1 px-3 py-1.5 sm:flex-nowrap">
             {editing?.id === chip.id ? (
               <form onSubmit={saveEdit} className="flex min-w-0 flex-1 items-center gap-1">
                 <Input
@@ -94,7 +94,9 @@ export function ChipManager({ shopId, shopType, chips }: { shopId: string; shopT
               </form>
             ) : (
               <>
-                <span className={cn("min-w-32 flex-1 font-medium", !chip.isActive && "text-moss line-through")}>{chip.label}</span>
+                <span className={cn("w-full pt-1.5 font-medium sm:w-auto sm:min-w-32 sm:flex-1 sm:pt-0", !chip.isActive && "text-moss line-through")}>{chip.label}</span>
+                {/* On a phone the name gets its own line and the buttons spread across the next one. */}
+                <div className="flex w-full items-center justify-between sm:w-auto sm:justify-end sm:gap-1">
                 <button type="button" aria-label={`Move ${chip.label} up`} disabled={isBusy || index === 0} onClick={() => move(index, -1)} className={iconButton}>
                   <ArrowUp aria-hidden className="size-4" />
                 </button>
@@ -142,6 +144,7 @@ export function ChipManager({ shopId, shopType, chips }: { shopId: string; shopT
                 >
                   <Trash2 aria-hidden className="size-4" />
                 </ConfirmButton>
+                </div>
               </>
             )}
           </li>

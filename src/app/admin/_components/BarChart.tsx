@@ -138,7 +138,13 @@ export function BarChart({
                 <span>{points[last].label}</span>
               </>
             ) : (
-              points.map((point) => <span key={point.label} className="flex-1 text-center">{point.label}</span>)
+              // On a phone six "Sept 2026" labels run into each other, so the year is dropped there.
+              points.map((point) => (
+                <span key={point.label} className="min-w-0 flex-1 text-center">
+                  <span className="sm:hidden">{point.label.split(" ")[0]}</span>
+                  <span className="max-sm:hidden">{point.label}</span>
+                </span>
+              ))
             )}
           </div>
         </div>
